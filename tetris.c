@@ -10,40 +10,40 @@
 
 int main()
 {
-	//seed random time
-	srand(time(NULL));
+		//seed random time
+		srand(time(NULL));
 
-	//define board by rows, cols
-	int currentboard[ROWS][COLS];	
-	//initialize board states
-	init_board(currentboard);
+		//define board by rows, cols
+		int currentboard[ROWS][COLS];	
+		//initialize board states
+		init_board(currentboard);
 
-	//open gfx window
-	int wd = 500, ht = 600;
-	int grid_wd = 0.6 * wd;
-	int text_x = 0.75 * wd, text_y = 0.1 * ht;
+		//open gfx window
+		int wd = 500, ht = 600;
+		int grid_wd = 0.6 * wd;
+		int text_x = 0.75 * wd, text_y = 0.1 * ht;
 
-	gfx_open(wd, ht, "Tetris");
+		gfx_open(wd, ht, "Tetris");
 
-	//size of the grid squares
-	int block_wd = grid_wd / COLS, block_ht = ht / ROWS;
+		//size of the grid squares
+		int block_wd = grid_wd / COLS, block_ht = ht / ROWS;
 
-	//create piece selections
-	Piece templates[7] = 
-	{
-		//Long bar
-		{1, {{1,1,1,1},{0,0,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
-		//T piece
-		{2, {{0,1,0,0},{1,1,1,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
-		//2x2 Square
-		{3, {{1,1,0,0},{1,1,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
-		//Z shape 1
-		{4, {{0,1,1,0},{1,1,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
-		//Z shape 2
-		{5, {{1,1,0,0},{0,1,1,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
-		//Backwards L
-		{6, {{1,1,1,0},{0,0,1,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
-		//L shape
+		//create piece selections
+		Piece templates[7] = 
+		{
+				//Long bar
+				{1, {{1,1,1,1},{0,0,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
+				//T piece
+				{2, {{0,1,0,0},{1,1,1,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
+				//2x2 Square
+				{3, {{1,1,0,0},{1,1,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
+				//Z shape 1
+				{4, {{0,1,1,0},{1,1,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
+				//Z shape 2
+				{5, {{1,1,0,0},{0,1,1,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
+				//Backwards L
+				{6, {{1,1,1,0},{0,0,1,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
+				//L shape
 		{7, {{1,1,1,0},{1,0,0,0},{0,0,0,0},{0,0,0,0}}, 0, COLS / 2 - 2, false},
 	};
 
